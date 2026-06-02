@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Faceless Brand Kit — Mana Wahine Designs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black:   #0A0A0A;
+    --dark:    #111111;
+    --panel:   #191919;
+    --green:   #1A6B3A;
+    --green-lt:#24934F;
+    --teal:    #14425E;
+    --pink:    #FF1A72;
+    --pink-lt: #FF4D95;
+    --gold:    #C9974A;
+    --gold-lt: #DFB870;
+    --white:   #F5F0E8;
+    --grey:    #8A8A8A;
+    --line:    rgba(255,255,255,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 32px;
+    background: rgba(10,10,10,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--pink); }
+  .nav-cta {
+    background: var(--pink);
+    color: #fff; font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--pink-lt); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 32px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 30%, rgba(20,66,94,0.45) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 70%, rgba(26,107,58,0.30) 0%, transparent 65%),
+      radial-gradient(ellipse 30% 40% at 50% 90%, rgba(255,26,114,0.12) 0%, transparent 60%),
+      var(--black);
+  }
+  .hero-grain {
+    position: absolute; inset: 0; z-index: 1; opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+  }
+  .hero-inner { position: relative; z-index: 2; max-width: 820px; }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.20em; text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 32px;
+  }
+  .eyebrow::before {
+    content: ''; display: block;
+    width: 28px; height: 1px; background: var(--pink);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 7.5vw, 6.8rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 28px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--pink);
+  }
+  .hero h1 strong {
+    font-weight: 700;
+    display: block;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem; font-weight: 300; color: rgba(245,240,232,0.70);
+    max-width: 560px;
+    margin-bottom: 48px; line-height: 1.7;
+  }
+
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--pink);
+    color: #fff; font-size: 0.88rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none;
+    padding: 16px 32px;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--pink-lt); transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--white); font-size: 0.88rem; font-weight: 400;
+    text-decoration: none;
+    opacity: 0.65;
+    transition: opacity 0.2s;
+  }
+  .btn-ghost:hover { opacity: 1; }
+
+  .hero-price-hint {
+    margin-top: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.10em;
+    color: var(--gold);
+  }
+  .hero-price-hint s { color: var(--grey); text-decoration: line-through; }
+
+  /* ── TRUST BAR ── */
+  .trust {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 20px 32px;
+    display: flex; align-items: center; justify-content: center;
+    flex-wrap: wrap; gap: 12px 32px;
+    background: var(--panel);
+  }
+  .trust-item {
+    display: flex; align-items: center; gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+  .trust-item::before { content: '✦'; font-size: 0.55rem; opacity: 0.6; }
+  .trust-sep { color: var(--line); font-size: 1.2rem; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 32px; }
+  .container { max-width: 1000px; margin: 0 auto; }
+  .container-sm { max-width: 680px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.20em; text-transform: uppercase;
+    color: var(--green-lt);
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after {
+    content: ''; flex: 0 0 40px; height: 1px; background: var(--green-lt);
+  }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4.5vw, 3.6rem);
+    font-weight: 400; line-height: 1.15;
+    margin-bottom: 24px;
+  }
+  h2 em { font-style: italic; color: var(--pink); }
+  h2 strong { font-weight: 700; }
+
+  p { color: rgba(245,240,232,0.75); line-height: 1.75; }
+
+  /* ── PROBLEM SECTION ── */
+  .problem { background: var(--panel); }
+  .problem .container {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .problem-left {}
+  .problem-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-style: italic; font-weight: 300;
+    color: rgba(245,240,232,0.55);
+    border-left: 2px solid var(--pink);
+    padding-left: 24px;
+    margin-top: 32px;
+    line-height: 1.6;
+  }
+  .problem-right {}
+  .problem-highlight {
+    background: linear-gradient(135deg, rgba(26,107,58,0.18) 0%, rgba(20,66,94,0.18) 100%);
+    border: 1px solid rgba(26,107,58,0.35);
+    border-radius: 4px;
+    padding: 32px;
+    margin-top: 28px;
+  }
+  .problem-highlight p {
+    font-size: 1rem; color: rgba(245,240,232,0.85);
+    line-height: 1.7;
+  }
+  .problem-highlight strong { color: var(--gold); }
+
+  @media (max-width: 700px) {
+    .problem .container { grid-template-columns: 1fr; gap: 48px; }
+  }
+
+  /* ── WHAT'S INSIDE ── */
+  .inside { background: var(--black); }
+  .inside-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px;
+    margin-top: 56px;
+    border: 1px solid var(--line);
+  }
+  .inside-card {
+    padding: 44px 40px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    position: relative;
+    transition: background 0.2s;
+  }
+  .inside-card:hover { background: #1E1E1E; }
+  .card-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.20em;
+    color: var(--pink); margin-bottom: 24px;
+    display: block;
+  }
+  .inside-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem; font-weight: 600;
+    margin-bottom: 14px;
+    line-height: 1.2;
+  }
+  .inside-card p { font-size: 0.92rem; line-height: 1.7; }
+  .card-tag {
+    display: inline-block;
+    margin-top: 20px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,151,74,0.35);
+    padding: 4px 12px; border-radius: 2px;
+  }
+
+  @media (max-width: 640px) {
+    .inside-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── STORY SECTION ── */
+  .story { background: var(--panel); overflow: hidden; position: relative; }
+  .story-bg {
+    position: absolute; right: -60px; top: -60px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,26,114,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .story .container { position: relative; z-index: 2; }
+  .story-body { max-width: 640px; }
+  .story-body p { margin-bottom: 18px; font-size: 1rem; }
+  .story-pullquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+    font-style: italic; font-weight: 300;
+    color: var(--white);
+    border-left: 3px solid var(--gold);
+    padding: 24px 0 24px 32px;
+    margin: 40px 0;
+    line-height: 1.5;
+  }
+  .story-pullquote span { display: block; margin-top: 8px; font-size: 0.85rem; font-style: normal; color: var(--gold); font-family: 'DM Mono', monospace; letter-spacing: 0.1em; }
+
+  /* ── PRICING ── */
+  .pricing { background: var(--black); }
+  .pricing-inner {
+    max-width: 680px; margin: 0 auto;
+    text-align: center;
+  }
+  .pricing-card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 56px 48px;
+    margin-top: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pricing-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--green), var(--teal), var(--pink));
+  }
+  .pricing-badge {
+    display: inline-block;
+    background: rgba(255,26,114,0.15);
+    border: 1px solid rgba(255,26,114,0.40);
+    color: var(--pink);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 20px;
+    margin-bottom: 28px;
+  }
+  .pricing-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .pricing-amount {
+    display: flex; align-items: baseline; justify-content: center;
+    gap: 12px; margin-bottom: 8px;
+  }
+  .price-now {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4.5rem; font-weight: 700; line-height: 1;
+    color: var(--white);
+  }
+  .price-was {
+    font-size: 1.5rem; color: var(--grey);
+    text-decoration: line-through;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .price-term {
+    font-size: 0.8rem; color: var(--grey);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.1em;
+    margin-bottom: 36px;
+  }
+
+  .pricing-divider {
+    width: 40px; height: 1px; background: var(--line);
+    margin: 32px auto;
+  }
+
+  .pricing-includes {
+    text-align: left;
+    margin-bottom: 40px;
+  }
+  .pricing-includes p {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.10em;
+    color: rgba(245,240,232,0.60);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .include-item {
+    display: flex; align-items: flex-start; gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.95rem; color: rgba(245,240,232,0.85);
+  }
+  .include-item::before {
+    content: '✦';
+    color: var(--gold); font-size: 0.65rem;
+    margin-top: 5px; flex-shrink: 0;
+  }
+
+  .pay-buttons {
+    display: flex; flex-direction: column; gap: 14px;
+    margin-top: 8px;
+  }
+  .btn-cashapp {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: #00C244;
+    color: #fff; font-size: 0.92rem; font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    padding: 18px 32px; border-radius: 4px;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-cashapp:hover { opacity: 0.90; transform: translateY(-1px); }
+  .btn-paypal {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: #003087;
+    color: #fff; font-size: 0.92rem; font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    padding: 18px 32px; border-radius: 4px;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-paypal:hover { opacity: 0.90; transform: translateY(-1px); }
+
+  .pricing-note {
+    margin-top: 24px;
+    font-size: 0.82rem; color: var(--grey);
+    line-height: 1.6;
+  }
+  .pricing-note a { color: var(--pink); text-decoration: none; }
+  .pricing-note a:hover { text-decoration: underline; }
+
+  .how-it-works {
+    background: rgba(26,107,58,0.08);
+    border: 1px solid rgba(26,107,58,0.25);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin-top: 32px;
+    text-align: left;
+  }
+  .how-it-works h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--green-lt); margin-bottom: 14px;
+  }
+  .how-it-works p { font-size: 0.88rem; color: rgba(245,240,232,0.75); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 48px 32px;
+    text-align: center;
+    background: var(--panel);
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .footer-logo span { color: var(--pink); }
+  .footer-tagline {
+    font-size: 0.78rem; color: var(--grey);
+    font-family: 'DM Mono', monospace; letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .footer-links {
+    display: flex; justify-content: center; gap: 28px; flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+  .footer-links a {
+    font-size: 0.82rem; color: var(--grey);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-copy { font-size: 0.72rem; color: rgba(138,138,138,0.55); }
+
+  /* ── FADE-IN ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-hint {
+    position: absolute; bottom: 40px; left: 32px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: rgba(245,240,232,0.30);
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px; height: 36px;
+    background: linear-gradient(to bottom, rgba(245,240,232,0.30), transparent);
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; } 50% { opacity: 0.9; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    nav { padding: 16px 20px; }
+    section { padding: 72px 20px; }
+    .hero { padding: 100px 20px 72px; }
+    .pricing-card { padding: 40px 24px; }
+    .inside-card { padding: 32px 24px; }
+    .trust { padding: 16px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Mana <span>Wahine</span> Designs</a>
+  <a href="#pricing" class="nav-cta">Get the Kit — $297</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">For founders who'd rather not be on camera</div>
+    <h1>
+      Build a brand<br>
+      without ever<br>
+      <em>showing your face.</em>
+    </h1>
+    <p class="hero-sub">
+      The Faceless Brand Kit — a done-for-you toolkit to launch consistent, scroll-stopping content for your product business. No selfies. No camera anxiety. Just a brand that shows up.
+    </p>
+    <div class="hero-actions">
+      <a href="#pricing" class="btn-primary">
+        💵 Get instant access
+      </a>
+      <a href="#inside" class="btn-ghost">See what's inside ↓</a>
+    </div>
+    <p class="hero-price-hint">⚡ Launch week pricing — <s>$497</s> → $297 one-time</p>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust">
+  <div class="trust-item">Top 12 National Finalist · Entrepreneur of Impact 2026</div>
+  <div class="trust-item">Native Hawaiian Wahine–Owned</div>
+  <div class="trust-item">A+ BBB Rated</div>
+</div>
+
+<!-- PROBLEM / SOLUTION -->
+<section class="problem">
+  <div class="container">
+    <div class="problem-left fade-up">
+      <div class="section-label">The real problem</div>
+      <h2>You don't need a face.<br><em>You need a system.</em></h2>
+      <blockquote class="problem-quote">
+        Most "post every day" advice assumes you're comfortable on camera, full of energy, and never having a hard day. Real life doesn't work like that.
+      </blockquote>
+    </div>
+    <div class="problem-right fade-up">
+      <div class="problem-highlight">
+        <p>Your reach shouldn't collapse the moment you go quiet. <strong>Showing up consistently beats showing your face.</strong> This kit makes consistency the easy part — so your brand keeps working even on your hardest days.</p>
+      </div>
+      <p style="margin-top:24px; font-size:0.95rem;">Inside you'll find plug-and-play templates, a full month of content planned out, a swipe file of proven hooks, and a brand voice guide — everything you need to post like a brand, not a guess.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INSIDE -->
+<section class="inside" id="inside">
+  <div class="container">
+    <div class="section-label">What's inside</div>
+    <h2>Everything you need to post like a brand, <em>not a guess.</em></h2>
+    <p style="max-width:560px;">Two files. Four complete systems. Download once, use forever.</p>
+
+    <div class="inside-grid fade-up">
+
+      <div class="inside-card">
+        <span class="card-num">01 · Included in the Playbook</span>
+        <h3>Faceless Content Templates</h3>
+        <p>5 plug-and-play post layouts — Product Hero, Value Drop, Belief Post, Behind-the-Scenes, and Offer/CTA — each with visual direction, caption structure, and examples. Rotate them and you will never run dry.</p>
+        <span class="card-tag">In the .docx playbook</span>
+      </div>
+
+      <div class="inside-card">
+        <span class="card-num">02 · Included as editable spreadsheet</span>
+        <h3>30-Day Content Calendar</h3>
+        <p>A full month mapped out — day by day, template by template, theme by theme. The editable .xlsx lets you fill in your own dates, captions, and check off as you post.</p>
+        <span class="card-tag">In the .xlsx file</span>
+      </div>
+
+      <div class="inside-card">
+        <span class="card-num">03 · Included in the Playbook</span>
+        <h3>Caption + Hook Swipe File</h3>
+        <p>50+ fill-in-the-blank hooks and caption frameworks — curiosity hooks, value hooks, story hooks, and sales hooks — plus three full caption frameworks (A, B, C) you can swipe and make yours instantly.</p>
+        <span class="card-tag">In the .docx playbook</span>
+      </div>
+
+      <div class="inside-card">
+        <span class="card-num">04 · Included in the Playbook</span>
+        <h3>Brand Voice Starter Guide</h3>
+        <p>A 7-question worksheet that takes 20 minutes and becomes the filter for every post you write — so your brand sounds consistent and unmistakably yours, even faceless.</p>
+        <span class="card-tag">In the .docx playbook</span>
+      </div>
+
+    </div>
+    <p style="margin-top:24px; font-size:0.82rem; color:var(--grey); font-family:'DM Mono',monospace; letter-spacing:0.08em; text-align:center;">YOU RECEIVE: 1 × Word document playbook (.docx) · 1 × Editable spreadsheet calendar (.xlsx)</p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <div class="story-bg"></div>
+  <div class="container">
+    <div class="section-label">Why I built this</div>
+    <div class="story-body fade-up">
+      <h2>I built my brand <em>on my worst days.</em></h2>
+      <p>I'm Brianne — a Native Hawaiian designer, founder of Mana Wahine Designs, and a cancer warrior still in the fight.</p>
+      <p>Some days I physically couldn't show up to film or be "on." But the algorithm doesn't care about your bad days. So I built systems that let my brand keep showing up when I couldn't — growing from zero to 14,000+ products, entirely through organic marketing, on the Big Island of Hawaiʻi.</p>
+      <p>That's exactly what I'm handing you.</p>
+
+      <blockquote class="story-pullquote">
+        "You shouldn't have to choose between your health and your hustle. Let the system carry the days you can't."
+        <span>— Brianne Hokuao Kealoha, Founder</span>
+      </blockquote>
+
+      <p>Mana Wahine Designs is Pacific Island wearable art, rooted in culture and wahine strength. Everything I build — including this kit — is created with the same values: practical, powerful, and made for real life.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="pricing-inner">
+    <div class="section-label" style="justify-content:center;">⚡ Limited launch pricing</div>
+    <h2 style="text-align:center;">Get the kit. <em>Start posting today.</em></h2>
+
+    <div class="pricing-card fade-up">
+      <div class="pricing-badge">⚡ Launch Week Pricing — Limited Time</div>
+      <div class="pricing-name">The Faceless Brand Kit</div>
+
+      <div class="pricing-amount">
+        <span class="price-now">$297</span>
+        <span class="price-was">$497</span>
+      </div>
+      <p class="price-term">one-time · instant delivery to your inbox</p>
+
+      <div class="pricing-divider"></div>
+
+      <div class="pricing-includes">
+        <p>Everything included:</p>
+        <div class="include-item">The Faceless Brand Kit Playbook (.docx) — 5 content templates, 30-day plan, 50+ caption hooks, brand voice worksheet</div>
+        <div class="include-item">The 30-Day Content Calendar (.xlsx) — editable spreadsheet, fill in your dates and go</div>
+        <div class="include-item">Instant delivery — files land in your inbox the moment payment clears</div>
+      </div>
+
+      <div class="pay-buttons">
+        <a href="https://cash.app/$ManaWahineDesigns/297" target="_blank" rel="noopener" class="btn-cashapp">
+          💵 Pay $297 with Cash App
+        </a>
+        <a href="https://www.paypal.com/qrcodes/managed/37fc147a-3e63-42b9-8b49-5e1bd88caaff?utm_source=consweb_more" target="_blank" rel="noopener" class="btn-paypal">
+          🅿️ Pay $297 with PayPal
+        </a>
+      </div>
+
+      <div class="how-it-works">
+        <h4>How it works</h4>
+        <p>DM me to claim your spot → we chat → you pay by Cash App or PayPal above → your kit lands in your inbox the moment payment clears. 🌺 Questions? DM me anytime — I answer personally. 🤙🏽</p>
+      </div>
+
+      <p class="pricing-note">
+        After payment, send your receipt to <a href="mailto:info@manawahinedesignsllc.com">info@manawahinedesignsllc.com</a> and your files will be delivered immediately.<br><br>
+        Questions? DM on <a href="https://beacons.ai/manawahinedesignsllc" target="_blank">any platform</a> — I respond personally.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Mana <span>Wahine</span> Designs</div>
+  <div class="footer-tagline">Pacific Island wearable art · rooted in culture &amp; wahine strength</div>
+  <div class="footer-links">
+    <a href="https://mana-wahine-designs.myspreadshop.com" target="_blank">Shop the Collections →</a>
+    <a href="https://beacons.ai/manawahinedesignsllc" target="_blank">Links &amp; Socials</a>
+    <a href="mailto:info@manawahinedesignsllc.com">Contact</a>
+  </div>
+  <p class="footer-copy">© 2026 Mana Wahine Designs LLC · Native Hawaiian–Owned · Big Island of Hawaiʻi</p>
+</footer>
+
+<script>
+  // Fade-up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
